@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fractalum Daily</title>
+<style>
+ body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 1rem; }
+ h1 { text-align: center; }
+ .controls { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+ .exercise { border: 1px solid #ccc; padding: 0.5rem; margin-bottom: 0.5rem; }
+ .analogy { margin-top: 1rem; padding: 0.5rem; background: #f5f5f5; }
+</style>
+</head>
+<body>
+<h1>Fractalum Daily Exercises & Analogy</h1>
+<div class="controls">
+<label>Exercises per day:
+<input type="number" id="numExercises" min="1" max="12" value="6">
+</label>
+<label><input type="checkbox" id="dateLocked" checked> Lock to date</label>
+<button id="rerollBtn">Re-roll</button>
+<button id="newAnalogyBtn">New Analogy</button>
+</div>
+<div id="exerciseList"></div>
+<div class="analogy">
+<strong>Analogy of the Day:</strong>
+<p id="analogyText"></p>
+</div>
+<script>
+// Exercises array
+const exercises = [
+{cat:'Fitness', desc:'Do 30-second plank'},
+{cat:'Fitness', desc:'Do 20 push-ups'},
+{cat:'Fitness', desc:'Take a 15-minute walk'},
+{cat:'Fitness', desc:'Do 30 squats'},
+{cat:'Fitness', desc:'Do 10 burpees'},
+{cat:'Mind', desc:'Meditate for 5 minutes'},
+{cat:'Mind', desc:'Journal for 10 minutes'},
+{cat:'Mind', desc:'Practice deep breathing for 5 minutes'},
+{cat:'Mind', desc:'Write down 3 things you’re grateful for'},
+{cat:'Mind', desc:'Read a poem and reflect'},
+{cat:'Learning', desc:'Read 5 pages of a book'},
+{cat:'Learning', desc:'Learn one new word and use it'},
+{cat:'Learning', desc:'Watch a short educational video'},
+{cat:'Learning', desc:'Solve a puzzle or riddle'},
+{cat:'Learning', desc:'Practice a foreign language for 10 minutes'},
+{cat:'Creation', desc:'Sketch a simple drawing'},
+{cat:'Creation', desc:'Write a haiku'},
+{cat:'Creation', desc:'Try a new recipe'},
+{cat:'Creation', desc:'Take a creative photograph'},
+{cat:'Creation', desc:'Compose a short tune'},
+{cat:'Finance', desc:'Review your daily spending'},
+{cat:'Finance', desc:'Save £5 in a jar'},
+{cat:'Finance', desc:'Plan tomorrow’s budget'},
+{cat:'Finance', desc:'Read a personal finance article'},
+{cat:'Finance', desc:'Track one expense category'},
+{cat:'Community', desc:'Call or message a friend'},
+{cat:'Community', desc:'Do a random act of kindness'},
+{cat:'Community', desc:'Plan 15 minutes of volunteering'},
+{cat:'Community', desc:'Share an inspiring quote online'},
+{cat:'Community', desc:'Check in on a family member'},
+{cat:'Projects', desc:'Work 20 minutes on a personal project'},
+{cat:'Projects', desc:'Organize your workspace'},
+{cat:'Projects', desc:'Set a goal for the week'},
+{cat:'Projects', desc:'Brainstorm project ideas'},
+{cat:'Projects', desc:'Review progress on tasks'},
+{cat:'Recovery', desc:'Take a 15-minute nap'},
+{cat:'Recovery', desc:'Stretch for 10 minutes'},
+{cat:'Recovery', desc:'Drink a glass of water'},
+{cat:'Recovery', desc:'Step outside for fresh air'},
+{cat:'Recovery', desc:'Plan to sleep at least 7 hours'},
+{cat:'Fitness', desc:'Do 10 lunges each leg'},
+{cat:'Mind', desc:'Listen to relaxing music for 10 minutes'},
+{cat:'Learning', desc:'Read a news article'},
+{cat:'Creation', desc:'Write a paragraph of a short story'},
+{cat:'Finance', desc:'Review your subscriptions'},
+{cat:'Community', desc:'Compliment someone genuinely'},
+{cat:'Projects', desc:'Clean up digital files'},
+{cat:'Recovery', desc:'Have a cup of herbal tea'},
+{cat:'Mind', desc:'Practice mindful eating'},
+{cat:'Learning', desc:'Practice mental math for 5 minutes'}
+];
+const analogies = [
+'Like a fractal, small habits repeated create intricate life patterns.',
+'Fractals demonstrate how complexity arises from simplicity; consistent daily actions build extraordinary lives.',
+'Just as zooming into a fractal reveals self-similar patterns, examining your routines shows patterns that shape your destiny.',
+'Fractal thinking teaches that small changes at one scale ripple across larger scales; your micro-choices influence your macro outcomes.',
+'In a fractal, each part reflects the whole; similarly, each day reflects the larger journey of your life.'
+];
+// utility functions
+function shuffleArray(arr) {
+ return arr.map(value => ({value, sort: Math.random()})).sort((a,b) => a.sort - b.sort).map(({value}) => value);
+}
+function getDailyExercises() {
+ const num = parseInt(document.getElementById('numExercises').value, 10) || 6;
+ let list;
+ if (document.getElementById('dateLocked').checked) {
+  const dateSeed = new Date().toISOString().split('T')[0];
+  let seed = 0;
+  for (let i=0; i<dateSeed.length; i++) seed += dateSeed.charCodeAt(i);
+  list = exercises.slice().sort((a,b) => 0.5 - ((seed++ % exercises.length)/exercises.length));
+ } else {
+  list = shuffleArray(exercises);
+ }
+ return list.slice(0, num);
+}
+function renderExercises() {
+ const list = getDailyExercises();
+ const container = document.getElementById('exerciseList');
+ container.innerHTML = '';
+ list.forEach(ex => {
+  const div = document.createElement('div');
+  div.className = 'exercise';
+  div.textContent = ex.cat + ': ' + ex.desc;
+  container.appendChild(div);
+ });
+}
+function getRandomAnalogy() {
+ return analogies[Math.floor(Math.random() * analogies.length)];
+}
+function renderAnalogy() {
+ document.getElementById('analogyText').textContent = getRandomAnalogy();
+}
+document.getElementById('numExercises').addEventListener('change', renderExercises);
+document.getElementById('rerollBtn').addEventListener('click', renderExercises);
+document.getElementById('newAnalogyBtn').addEventListener('click', renderAnalogy);
+// initial load
+renderExercises();
+renderAnalogy();
+</script>
+</body>
+</html>
